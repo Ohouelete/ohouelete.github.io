@@ -95,17 +95,6 @@ body.go .scroll{opacity:1}.scroll::after{content:"";display:block;width:1px;heig
 .caret{display:inline-block;width:2px;height:1.1em;background:#a4235a;vertical-align:-2px;animation:blink 1s infinite}
 @keyframes blink{50%{opacity:0}}
 
-/* ---------- machine à compliments ---------- */
-.machine{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3rem);align-items:center;margin-top:3rem}
-.frame{position:relative;aspect-ratio:4/5;border-radius:20px;overflow:hidden;box-shadow:0 30px 70px #000a;border:6px solid var(--card)}
-.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s,transform 6s ease-out}
-.frame img.on{transform:scale(1.08)}
-.quote{font-family:"Playfair Display",serif;font-size:clamp(1.4rem,3.4vw,2.1rem);line-height:1.4;font-style:italic;min-height:6.5em;color:var(--ink)}
-.quote small{display:block;font-style:normal;font-family:Poppins,sans-serif;font-size:.8rem;letter-spacing:.25em;text-transform:uppercase;color:var(--rose);margin-bottom:.8rem}
-#shuffle{font-size:clamp(1.15rem,2.6vw,1.45rem);padding:1.15rem 2.4rem;margin-top:1.4rem;min-height:64px;min-width:min(320px,100%);box-shadow:0 14px 40px #f2cd8255}
-#shuffle:active{transform:scale(.96)}
-@media (max-width:720px){#shuffle{width:100%}.machine{grid-template-columns:1fr}.quote{min-height:0;text-align:center}.machine .btn{margin:0 auto;display:block}}
-
 /* ---------- vidéo ---------- */
 .video{margin:3rem auto 0;max-width:960px;border-radius:18px;overflow:hidden;box-shadow:0 30px 80px #000a;border:1px solid #ffffff22}
 .video video,.video iframe{width:100%;aspect-ratio:16/9;display:block;background:#000;border:0}
@@ -210,15 +199,6 @@ footer .big{font-family:"Great Vibes",cursive;font-size:clamp(2.6rem,8vw,4.5rem)
     </div>
   </div>
   <audio id="vmsg" src="message.mp3" preload="auto"></audio>
-</section>
-
-<section id="compliments">
-  <span class="kicker">Avec preuves à l’appui</span>
-  <h2>La machine à compliments</h2>
-  <div class="machine">
-    <div class="frame" id="frame"></div>
-    <div><div class="quote" id="quote"></div><button class="btn" id="shuffle">🎲 Encore une !</button></div>
-  </div>
 </section>
 
 <section id="film">
@@ -364,14 +344,6 @@ let tx=0;lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:tr
 let opened=false;
 $('#envelope').onclick=()=>{if(opened)return;opened=true;$('#envelope').classList.add('open');$('#envelope .hint').style.opacity=0;
   setTimeout(()=>{$('#vwrap').classList.add('show');setTimeout(()=>$('#vwrap').scrollIntoView({block:'start',behavior:'smooth'}),500)},600)};
-
-/* machine à compliments */
-const fr=$('#frame'); let lastI=-1,lastQ=-1,nShuf=0;
-function shuffle(){let i;do i=Math.floor(Math.random()*PHOTOS.length);while(i===lastI);lastI=i;let q;do q=Math.floor(Math.random()*CONFIG.compliments.length);while(q===lastQ);lastQ=q;nShuf++;
-  const im=new Image();im.src='photos/'+PHOTOS[i][0];im.alt='';im.style.opacity=0;im.onclick=()=>openLB(i);im.style.cursor='zoom-in';
-  im.onload=()=>{fr.append(im);requestAnimationFrame(()=>{im.style.opacity=1;im.classList.add('on')});setTimeout(()=>{[...fr.children].slice(0,-1).forEach(c=>c.remove())},600)};
-  $('#quote').innerHTML=`<small>${fmt(PHOTOS[i][1])}</small>${CONFIG.compliments[q].replace('{n}',nShuf)}`}
-$('#shuffle').onclick=shuffle; shuffle();
 
 /* message vocal */
 const SEGS=[[0.24, 0.72], [1.36, 2.62], [3.64, 13.74], [14.22, 17.02], [17.5, 43.74], [44.56, 45.2], [45.68, 47.56], [48.48, 50.74], [52.3, 55.6], [57.72, 59.2], [59.68, 61.34], [62.06, 62.7], [63.16, 63.98], [64.74, 68.1], [68.86, 77.1], [77.54, 78.92], [80.26, 83.28], [84.26, 85.38], [85.88, 88.76], [90.18, 104.48], [104.98, 105.82], [106.8, 109.46], [111.48, 112.06], [113.18, 113.7], [114.42, 115.3], [116.12, 116.8], [117.62, 118.22]];
