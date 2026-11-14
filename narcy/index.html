@@ -136,9 +136,16 @@ body.go .scroll{opacity:1}.scroll::after{content:"";display:block;width:1px;heig
 .playbig.on{animation:pulse2 1.8s infinite}@keyframes pulse2{50%{box-shadow:0 0 0 14px #f2cd8222}}
 .wave{display:flex;gap:4px;justify-content:center;align-items:center;height:48px;margin:1.6rem auto .4rem;opacity:.35;transition:opacity .4s}
 .wave.on{opacity:1}.wave i{width:4px;border-radius:2px;background:linear-gradient(var(--gold2),var(--rose));height:8px;transition:height .1s}
-.vbar{height:4px;background:#ffffff1a;border-radius:2px;overflow:hidden;cursor:pointer;margin:0 auto;max-width:520px}
+.vctl{display:flex;align-items:center;justify-content:center;gap:clamp(.8rem,3vw,1.6rem)}
+.skip{width:58px;height:58px;border-radius:50%;border:1px solid #ff9ec466;background:#ffffff0d;color:var(--rose2);font-size:1.5rem;cursor:pointer;position:relative;display:grid;place-items:center;transition:background .2s,transform .15s}
+.skip small{position:absolute;font-size:.62rem;font-weight:600;font-family:Poppins,sans-serif;top:56%;left:50%;transform:translate(-50%,-50%)}
+.skip:hover{background:#ff9ec422}.skip:active{transform:scale(.92)}
+.vbar{position:relative;max-width:560px;margin:0 auto;height:34px;cursor:pointer;touch-action:none;outline:none}
+.vbar .track{position:absolute;left:0;right:0;top:50%;height:6px;margin-top:-3px;background:#ffffff1f;border-radius:3px;overflow:hidden}
 .vbar b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--rose))}
-.vtime{color:var(--muted);font-size:.8rem;margin-top:.5rem;font-variant-numeric:tabular-nums}
+.vbar .thumb{position:absolute;top:50%;left:0;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--gold2);box-shadow:0 0 0 5px #f2cd8233,0 4px 12px #0007;transition:transform .15s}
+.vbar:hover .thumb,.vbar.drag .thumb,.vbar:focus-visible .thumb{transform:scale(1.25)}
+.vtime{display:flex;justify-content:space-between;max-width:560px;margin:.2rem auto 0;color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
 .vwrap{max-height:0;opacity:0;overflow:hidden;transition:max-height 1.2s ease,opacity 1s .2s}
 .vwrap.show{max-height:1400px;opacity:1}
 .envelope.open{margin-bottom:-60px;transform:scale(.62);transition:transform 1s .5s,margin 1s .5s}
@@ -187,14 +194,18 @@ footer .big{font-family:"Great Vibes",cursive;font-size:clamp(2.6rem,8vw,4.5rem)
 <section id="lettre">
   <span class="kicker">Rien que pour toi</span>
   <h2>Une lettre, de ma voix</h2>
-  <p class="lead">Mets le son, ouvre l’enveloppe… et écoute.</p>
-  <div class="envelope" id="envelope"><div class="env"><div class="flap"></div><div class="seal">♥</div></div><div class="hint">Ouvre-moi 🎧</div></div>
+  <p class="lead">Ouvre l’enveloppe, mets le son… et appuie sur « Écouter » quand tu es prête.</p>
+  <div class="envelope" id="envelope"><div class="env"><div class="flap"></div><div class="seal">♥</div></div><div class="hint">Ouvre-moi 💌</div></div>
   <div class="vwrap" id="vwrap">
     <div class="voice">
-      <button class="playbig" id="vplay"><span class="ic" id="vic">▶</span><span id="vlbl">Écoute mon message</span></button>
+      <div class="vctl">
+        <button class="skip" id="vback" aria-label="Reculer de 10 secondes">↺<small>10</small></button>
+        <button class="playbig" id="vplay"><span class="ic" id="vic">▶</span><span id="vlbl">Écouter</span></button>
+        <button class="skip" id="vfwd" aria-label="Avancer de 10 secondes">↻<small>10</small></button>
+      </div>
       <div class="wave" id="wave"></div>
-      <div class="vbar" id="vbar"><b id="vprog"></b></div>
-      <div class="vtime" id="vtime">0:00 / 1:59</div>
+      <div class="vbar" id="vbar" role="slider" tabindex="0" aria-label="Position de lecture" aria-valuemin="0" aria-valuemax="119" aria-valuenow="0"><div class="track"><b id="vprog"></b></div><span class="thumb" id="vthumb"></span></div>
+      <div class="vtime"><span id="vcur">0:00</span><span id="vdur">1:59</span></div>
       <div class="lyrics" id="lyrics"></div>
     </div>
   </div>
@@ -352,7 +363,6 @@ let tx=0;lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:tr
 /* lettre = note vocale */
 let opened=false;
 $('#envelope').onclick=()=>{if(opened)return;opened=true;$('#envelope').classList.add('open');$('#envelope .hint').style.opacity=0;
-  play();
   setTimeout(()=>{$('#vwrap').classList.add('show');setTimeout(()=>$('#vwrap').scrollIntoView({block:'start',behavior:'smooth'}),500)},600)};
 
 /* machine à compliments */
@@ -372,7 +382,7 @@ const toSec=v=>{const p=String(v).split(':').map(Number);return p.length>1?p[0]*
 const lyr=$('#lyrics'); let LT=[];
 (function buildLyrics(){
   const L=CONFIG.paroles.map(l=>Array.isArray(l)?{t:toSec(l[0]),s:l[1]}:{t:null,s:l});
-  L.forEach((l,i)=>{const p=document.createElement('p');p.textContent=l.s;p.onclick=()=>{if(LT[i]!=null){vm.currentTime=LT[i];if(vm.paused)play()}};lyr.append(p)});
+  L.forEach((l,i)=>{const p=document.createElement('p');p.textContent=l.s;p.onclick=()=>{if(LT[i]!=null){seek(LT[i]);if(vm.paused)play()}};lyr.append(p)});
   // phrases sans horaire : réparties entre deux repères, sur les moments où tu parles (pauses ignorées)
   const END=SEGS.at(-1)[1];
   const speechIn=(a,b)=>SEGS.reduce((s,g)=>s+Math.max(0,Math.min(b,g[1])-Math.max(a,g[0])),0);
@@ -389,14 +399,32 @@ const lyr=$('#lyrics'); let LT=[];
 function play(){bgWas=!bgm.paused;bgm.pause();mb.classList.remove('playing');vm.play()}
 vp.onclick=()=>{if(vm.paused)play();else vm.pause()};
 vm.onplay=()=>{bgm.pause();mb.classList.remove('playing');vp.classList.add('on');$('#vic').textContent='❚❚';$('#vlbl').textContent='Pause';wv.classList.add('on')};
-vm.onpause=()=>{vp.classList.remove('on');$('#vic').textContent='▶';$('#vlbl').textContent=vm.ended?'Réécouter':'Reprendre';wv.classList.remove('on')};
+vm.onpause=()=>{vp.classList.remove('on');$('#vic').textContent='▶';$('#vlbl').textContent=vm.ended?'Réécouter':(vm.currentTime>0.5?'Reprendre':'Écouter');wv.classList.remove('on')};
 vm.onended=()=>{const r=$('#vplay').getBoundingClientRect();burst(r.left+r.width/2,r.top,120,['#ff9ec4','#ff5f9e','#ffc7dc','#f2cd82']);if(bgWas)playMusic()};
 mb.addEventListener('click',()=>{if(!vm.paused)vm.pause()});
-$('#vbar').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();vm.currentTime=(e.clientX-r.left)/r.width*(vm.duration||119)};
-vm.ontimeupdate=()=>{const t=vm.currentTime,d=vm.duration||118.7;$('#vprog').style.width=(t/d*100)+'%';$('#vtime').textContent=fmtT(t)+' / '+fmtT(d);
-  let c=-1;LT.forEach((x,i)=>{if(t>=x-.15)c=i});[...lyr.children].forEach((p,i)=>{p.classList.toggle('cur',i===c);p.classList.toggle('done',i<c)});
-  if(c>=0&&c!==lyr._c){lyr._c=c;const p=lyr.children[c];lyr.scrollTo({top:p.offsetTop-lyr.clientHeight/2+p.offsetHeight/2,behavior:'smooth'})}};
-vm.onseeked=()=>{lyr._c=-1};
+const vbar=$('#vbar'); let dragging=false;
+const DUR=()=>(isFinite(vm.duration)&&vm.duration)||118.7;
+function sync(t){ // met à jour barre, temps et texte pour la position t
+  const d=DUR(),p=Math.min(1,Math.max(0,t/d));
+  $('#vprog').style.width=(p*100)+'%';$('#vthumb').style.left=(p*100)+'%';
+  $('#vcur').textContent=fmtT(t);$('#vdur').textContent=fmtT(d);vbar.setAttribute('aria-valuenow',t|0);
+  let c=-1;LT.forEach((x,i)=>{if(t>=x-.15)c=i});
+  [...lyr.children].forEach((p,i)=>{p.classList.toggle('cur',i===c);p.classList.toggle('done',i<c)});
+  const k=Math.max(c,0);
+  if(k!==lyr._c){lyr._c=k;const el=lyr.children[k];if(el)lyr.scrollTo({top:el.offsetTop-lyr.clientHeight/2+el.offsetHeight/2,behavior:dragging?'auto':'smooth'})}
+}
+function seek(t){vm.currentTime=Math.min(DUR()-.05,Math.max(0,t));sync(vm.currentTime)}
+const posAt=e=>{const r=vbar.getBoundingClientRect();return (Math.min(r.right,Math.max(r.left,e.clientX))-r.left)/r.width*DUR()};
+vbar.addEventListener('pointerdown',e=>{dragging=true;vbar.classList.add('drag');vbar.setPointerCapture(e.pointerId);seek(posAt(e))});
+vbar.addEventListener('pointermove',e=>{if(dragging)seek(posAt(e))});
+const endDrag=()=>{dragging=false;vbar.classList.remove('drag')};
+vbar.addEventListener('pointerup',endDrag);vbar.addEventListener('pointercancel',endDrag);
+vbar.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){seek(vm.currentTime-5);e.preventDefault()}if(e.key==='ArrowRight'){seek(vm.currentTime+5);e.preventDefault()}if(e.key===' '){vp.click();e.preventDefault()}});
+$('#vback').onclick=()=>seek(vm.currentTime-10);
+$('#vfwd').onclick=()=>seek(vm.currentTime+10);
+vm.ontimeupdate=()=>{if(!dragging)sync(vm.currentTime)};
+vm.onloadedmetadata=()=>sync(vm.currentTime);
+vm.onseeked=()=>sync(vm.currentTime);
 (function anim(){const on=!vm.paused,talk=on&&SEGS.some(s=>vm.currentTime>=s[0]&&vm.currentTime<=s[1]);
   [...wv.children].forEach((b,i)=>{b.style.height=(on?(talk?10+Math.abs(Math.sin(performance.now()/140+i*.9))*30*Math.random()+6:8):8)+'px'});setTimeout(anim,110)})();
 
