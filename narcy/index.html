@@ -34,7 +34,7 @@ section{position:relative;padding:clamp(4rem,10vw,7rem) 16px;max-width:1200px;ma
 /* ---------- porte d'entrée ---------- */
 #gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#4a1838,#140810 70%);transition:opacity 1s,visibility 1s}
 #gate.gone{opacity:0;visibility:hidden}
-.gift{position:relative;width:180px;height:160px;cursor:pointer;animation:wobble 2.2s ease-in-out infinite}
+.gift{position:relative;width:180px;height:160px;margin:0 auto;cursor:pointer;animation:wobble 2.2s ease-in-out infinite}
 .gift .box{position:absolute;bottom:0;left:10px;width:160px;height:110px;background:linear-gradient(135deg,#ff7fb0,#e0508d);border-radius:8px;box-shadow:0 20px 60px #ff5fa055}
 .gift .lid{position:absolute;top:20px;left:0;width:180px;height:40px;background:linear-gradient(135deg,#ff9ec4,#ef6aa2);border-radius:8px;transition:transform .9s cubic-bezier(.5,-.4,.3,1.4);transform-origin:20% 100%;z-index:2}
 .gift .rib{position:absolute;left:50%;transform:translateX(-50%);width:26px;background:var(--gold);}
@@ -102,7 +102,9 @@ body.go .scroll{opacity:1}.scroll::after{content:"";display:block;width:1px;heig
 .frame img.on{transform:scale(1.08)}
 .quote{font-family:"Playfair Display",serif;font-size:clamp(1.4rem,3.4vw,2.1rem);line-height:1.4;font-style:italic;min-height:6.5em;color:var(--ink)}
 .quote small{display:block;font-style:normal;font-family:Poppins,sans-serif;font-size:.8rem;letter-spacing:.25em;text-transform:uppercase;color:var(--rose);margin-bottom:.8rem}
-@media (max-width:720px){.machine{grid-template-columns:1fr}.quote{min-height:0;text-align:center}.machine .btn{margin:0 auto;display:block}}
+#shuffle{font-size:clamp(1.15rem,2.6vw,1.45rem);padding:1.15rem 2.4rem;margin-top:1.4rem;min-height:64px;min-width:min(320px,100%);box-shadow:0 14px 40px #f2cd8255}
+#shuffle:active{transform:scale(.96)}
+@media (max-width:720px){#shuffle{width:100%}.machine{grid-template-columns:1fr}.quote{min-height:0;text-align:center}.machine .btn{margin:0 auto;display:block}}
 
 /* ---------- vidéo ---------- */
 .video{margin:3rem auto 0;max-width:960px;border-radius:18px;overflow:hidden;box-shadow:0 30px 80px #000a;border:1px solid #ffffff22}
@@ -123,6 +125,29 @@ body.go .scroll{opacity:1}.scroll::after{content:"";display:block;width:1px;heig
 #lb button{position:absolute;background:#ffffff14;color:#fff;border:0;width:48px;height:48px;border-radius:50%;font-size:22px;cursor:pointer}
 #lb .x{top:16px;right:16px}#lb .p{left:16px;top:50%}#lb .n{right:16px;top:50%}
 
+.btn{font:600 .95rem Poppins,sans-serif;color:#3a1028;background:linear-gradient(135deg,var(--gold2),var(--gold));border:0;border-radius:999px;padding:.85rem 1.6rem;cursor:pointer;box-shadow:0 10px 30px #f2cd8240;transition:transform .2s}
+.btn:hover{transform:translateY(-2px) scale(1.03)}
+/* ---------- message vocal ---------- */
+.voice{max-width:720px;margin:2.6rem auto 0;text-align:center}
+.playbig{display:inline-flex;align-items:center;gap:.9rem;font:600 clamp(1.15rem,3vw,1.4rem) Poppins,sans-serif;color:#3a1028;border:0;cursor:pointer;
+  background:linear-gradient(135deg,var(--gold2),var(--gold));border-radius:999px;padding:1.1rem 2.4rem 1.1rem 1.2rem;min-height:68px;box-shadow:0 16px 46px #f2cd8250;transition:transform .2s}
+.playbig:hover{transform:translateY(-2px) scale(1.03)}.playbig:active{transform:scale(.97)}
+.playbig .ic{width:46px;height:46px;border-radius:50%;background:#3a1028;color:var(--gold2);display:grid;place-items:center;font-size:18px}
+.playbig.on{animation:pulse2 1.8s infinite}@keyframes pulse2{50%{box-shadow:0 0 0 14px #f2cd8222}}
+.wave{display:flex;gap:4px;justify-content:center;align-items:center;height:48px;margin:1.6rem auto .4rem;opacity:.35;transition:opacity .4s}
+.wave.on{opacity:1}.wave i{width:4px;border-radius:2px;background:linear-gradient(var(--gold2),var(--rose));height:8px;transition:height .1s}
+.vbar{height:4px;background:#ffffff1a;border-radius:2px;overflow:hidden;cursor:pointer;margin:0 auto;max-width:520px}
+.vbar b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--rose))}
+.vtime{color:var(--muted);font-size:.8rem;margin-top:.5rem;font-variant-numeric:tabular-nums}
+.vwrap{max-height:0;opacity:0;overflow:hidden;transition:max-height 1.2s ease,opacity 1s .2s}
+.vwrap.show{max-height:1400px;opacity:1}
+.envelope.open{margin-bottom:-60px;transform:scale(.62);transition:transform 1s .5s,margin 1s .5s}
+.lyrics{position:relative;margin:1.8rem auto 0;max-width:640px;height:clamp(15rem,42vh,20rem);overflow-y:auto;scrollbar-width:none;text-align:center;padding:40% 8px;
+  -webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);
+  background:#ffffff08;border-radius:18px}
+.lyrics::-webkit-scrollbar{display:none}
+.lyrics p{font-family:"Playfair Display",serif;font-size:clamp(1.05rem,2.4vw,1.3rem);line-height:1.6;color:#ffffff55;margin:.7rem 0;transition:color .4s,transform .4s;cursor:pointer}
+.lyrics p.cur{color:var(--ink);transform:scale(1.03)}.lyrics p.done{color:#ffffffa0}
 footer{text-align:center;padding:5rem 16px 3rem;color:var(--muted);position:relative;z-index:2}
 footer .big{font-family:"Great Vibes",cursive;font-size:clamp(2.6rem,8vw,4.5rem);color:var(--gold2);display:block;margin-bottom:.5rem}
 #music{position:fixed;right:16px;bottom:16px;z-index:40;width:52px;height:52px;border-radius:50%;border:1px solid #ff9ec466;background:#2b1224cc;color:var(--rose2);font-size:20px;cursor:pointer;backdrop-filter:blur(8px);display:none}
@@ -161,9 +186,19 @@ footer .big{font-family:"Great Vibes",cursive;font-size:clamp(2.6rem,8vw,4.5rem)
 
 <section id="lettre">
   <span class="kicker">Rien que pour toi</span>
-  <h2>Une lettre</h2>
-  <div class="envelope" id="envelope"><div class="env"><div class="flap"></div><div class="seal">♥</div></div><div class="hint">Ouvre-moi</div></div>
-  <div class="paper" id="paper"></div>
+  <h2>Une lettre, de ma voix</h2>
+  <p class="lead">Mets le son, ouvre l’enveloppe… et écoute.</p>
+  <div class="envelope" id="envelope"><div class="env"><div class="flap"></div><div class="seal">♥</div></div><div class="hint">Ouvre-moi 🎧</div></div>
+  <div class="vwrap" id="vwrap">
+    <div class="voice">
+      <button class="playbig" id="vplay"><span class="ic" id="vic">▶</span><span id="vlbl">Écoute mon message</span></button>
+      <div class="wave" id="wave"></div>
+      <div class="vbar" id="vbar"><b id="vprog"></b></div>
+      <div class="vtime" id="vtime">0:00 / 1:59</div>
+      <div class="lyrics" id="lyrics"></div>
+    </div>
+  </div>
+  <audio id="vmsg" src="message.mp3" preload="auto"></audio>
 </section>
 
 <section id="compliments">
@@ -171,7 +206,7 @@ footer .big{font-family:"Great Vibes",cursive;font-size:clamp(2.6rem,8vw,4.5rem)
   <h2>La machine à compliments</h2>
   <div class="machine">
     <div class="frame" id="frame"></div>
-    <div><div class="quote" id="quote"></div><button class="btn" id="shuffle">Encore une ! 🎲</button></div>
+    <div><div class="quote" id="quote"></div><button class="btn" id="shuffle">🎲 Encore une !</button></div>
   </div>
 </section>
 
@@ -213,6 +248,33 @@ const CONFIG = {
   legendes: {
     // "07": "Le jour où tu as volé mes frites",
   },
+  // Paroles du message vocal : une phrase par ligne, dans l'ordre. Elles défilent toutes seules avec ta voix.
+  // Option : pour caler une phrase exactement, écris-la ["0:42", "ta phrase"] (moment où elle commence).
+  paroles: [
+    ["0:00", "Bonjour… Aujourd’hui tu as 22 ans, et voilà hein, la vie est belle."],
+    "Je te souhaite le meilleur, beaucoup de courage, beaucoup de succès,",
+    "et je suis content pour toi, très content.",
+    ["0:17", "Content comme si c’était moi-même, de te voir grandir,"],
+    "de te voir mettre une à une les pièces du puzzle.",
+    "Profite bien, on rend grâce à Dieu.",
+    "Et voilà, c’est ton anniversaire, mais moi j’en profite pour te rappeler, te renouveler mon amour.",
+    "L’amour que j’ai pour toi, sincère, vrai.",
+    ["0:41", "Et pour lequel je fais des efforts, nous faisons des efforts chaque jour,"],
+    "pour que tu te sentes de plus en plus à l’aise, et pour qu’ensemble on puisse réaliser nos rêves.",
+    "C’est vrai qu’on se chamaille, qu’on se dispute.",
+    "J’aime pas quand ça arrive, mais je dois me rendre à l’évidence que c’est naturel, que c’est normal.",
+    ["1:04", "Et que c’est en traversant toutes ces choses qu’on va y arriver."],
+    "Je suis content qu’on ne se prenne pas la tête, qu’on arrive à s’exprimer,",
+    "qu’on se laisse 5 minutes et qu’on revienne pour en rigoler 20 minutes après. Ça fait du bien.",
+    "Mais ce n’est pas aujourd’hui qu’on va s’étaler sur nos problèmes.",
+    "Aujourd’hui, c’est ta journée, et j’espère qu’elle sera la plus belle.",
+    ["1:30", "Moi, je te souhaite encore beaucoup de choses, beaucoup de santé, beaucoup de force."],
+    "Que tu continues de réaliser tous tes rêves, et continue de briller comme tu l’as toujours fait.",
+    "Tu es belle, tu es forte.",
+    "Et prends ta plus belle robe : ce soir, on va souper ensemble.",
+    "À ta santé. Je t’aime.",
+    ["1:54", "C’était Marck-Land, ton Ebony. Bisous ♥"]
+  ],
   compliments: [
     "Pièce à conviction n°{n} : trop belle, c’est suspect.",
     "Niveau de beauté : erreur, l’appareil n’a pas pu mesurer.",
@@ -287,15 +349,11 @@ lb.onclick=e=>{if(e.target===lb)lb.classList.remove('on')};
 addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowLeft')openLB(cur-1);if(e.key==='ArrowRight')openLB(cur+1)});
 let tx=0;lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)openLB(cur+(d<0?1:-1))});
 
-/* lettre */
+/* lettre = note vocale */
 let opened=false;
 $('#envelope').onclick=()=>{if(opened)return;opened=true;$('#envelope').classList.add('open');$('#envelope .hint').style.opacity=0;
-  setTimeout(()=>{$('#paper').classList.add('show');typeLetter()},700)};
-async function typeLetter(){const P=$('#paper');P.innerHTML='';const caret=document.createElement('span');caret.className='caret';
-  for(const line of CONFIG.lettre){const p=document.createElement('p');P.append(p);p.append(caret);
-    for(const ch of line){caret.before(ch);await new Promise(r=>setTimeout(r,ch.match(/[.,!?…]/)?220:28))}await new Promise(r=>setTimeout(r,350))}
-  caret.remove();const s=document.createElement('div');s.className='sig';s.textContent=CONFIG.signature;P.append(s);
-  const r=s.getBoundingClientRect();burst(r.left+r.width/2,r.top,90,['#ff9ec4','#ff5f9e','#ffc7dc'])}
+  play();
+  setTimeout(()=>{$('#vwrap').classList.add('show');setTimeout(()=>$('#vwrap').scrollIntoView({block:'start',behavior:'smooth'}),500)},600)};
 
 /* machine à compliments */
 const fr=$('#frame'); let lastI=-1,lastQ=-1,nShuf=0;
@@ -304,6 +362,43 @@ function shuffle(){let i;do i=Math.floor(Math.random()*PHOTOS.length);while(i===
   im.onload=()=>{fr.append(im);requestAnimationFrame(()=>{im.style.opacity=1;im.classList.add('on')});setTimeout(()=>{[...fr.children].slice(0,-1).forEach(c=>c.remove())},600)};
   $('#quote').innerHTML=`<small>${fmt(PHOTOS[i][1])}</small>${CONFIG.compliments[q].replace('{n}',nShuf)}`}
 $('#shuffle').onclick=shuffle; shuffle();
+
+/* message vocal */
+const SEGS=[[0.24, 0.72], [1.36, 2.62], [3.64, 13.74], [14.22, 17.02], [17.5, 43.74], [44.56, 45.2], [45.68, 47.56], [48.48, 50.74], [52.3, 55.6], [57.72, 59.2], [59.68, 61.34], [62.06, 62.7], [63.16, 63.98], [64.74, 68.1], [68.86, 77.1], [77.54, 78.92], [80.26, 83.28], [84.26, 85.38], [85.88, 88.76], [90.18, 104.48], [104.98, 105.82], [106.8, 109.46], [111.48, 112.06], [113.18, 113.7], [114.42, 115.3], [116.12, 116.8], [117.62, 118.22]];
+const vm=$('#vmsg'), vp=$('#vplay'), wv=$('#wave'); let bgWas=false;
+for(let i=0;i<28;i++){const b=document.createElement('i');wv.append(b)}
+const fmtT=s=>{s=Math.max(0,s|0);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const toSec=v=>{const p=String(v).split(':').map(Number);return p.length>1?p[0]*60+p[1]:p[0]};
+const lyr=$('#lyrics'); let LT=[];
+(function buildLyrics(){
+  const L=CONFIG.paroles.map(l=>Array.isArray(l)?{t:toSec(l[0]),s:l[1]}:{t:null,s:l});
+  L.forEach((l,i)=>{const p=document.createElement('p');p.textContent=l.s;p.onclick=()=>{if(LT[i]!=null){vm.currentTime=LT[i];if(vm.paused)play()}};lyr.append(p)});
+  // phrases sans horaire : réparties entre deux repères, sur les moments où tu parles (pauses ignorées)
+  const END=SEGS.at(-1)[1];
+  const speechIn=(a,b)=>SEGS.reduce((s,g)=>s+Math.max(0,Math.min(b,g[1])-Math.max(a,g[0])),0);
+  const atIn=(a,b,x)=>{let r=x;for(const g of SEGS){const s=Math.max(a,g[0]),e=Math.min(b,g[1]);if(e<=s)continue;if(r<=e-s)return s+r;r-=e-s}return b};
+  LT=new Array(L.length);
+  let i=0;
+  while(i<L.length){
+    const a0=L[i].t!=null?L[i].t:(i?LT[i-1]:0); let j=i+1; while(j<L.length&&L[j].t==null)j++;
+    const b0=j<L.length?L[j].t:END; const run=L.slice(i,j); const C=run.reduce((s,l)=>s+l.s.length,0)||1; const S=speechIn(a0,b0);
+    let acc=0; run.forEach((l,k)=>{LT[i+k]=(k===0&&l.t!=null)?l.t:atIn(a0,b0,acc/C*S);acc+=l.s.length});
+    i=j;
+  }
+})();
+function play(){bgWas=!bgm.paused;bgm.pause();mb.classList.remove('playing');vm.play()}
+vp.onclick=()=>{if(vm.paused)play();else vm.pause()};
+vm.onplay=()=>{bgm.pause();mb.classList.remove('playing');vp.classList.add('on');$('#vic').textContent='❚❚';$('#vlbl').textContent='Pause';wv.classList.add('on')};
+vm.onpause=()=>{vp.classList.remove('on');$('#vic').textContent='▶';$('#vlbl').textContent=vm.ended?'Réécouter':'Reprendre';wv.classList.remove('on')};
+vm.onended=()=>{const r=$('#vplay').getBoundingClientRect();burst(r.left+r.width/2,r.top,120,['#ff9ec4','#ff5f9e','#ffc7dc','#f2cd82']);if(bgWas)playMusic()};
+mb.addEventListener('click',()=>{if(!vm.paused)vm.pause()});
+$('#vbar').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();vm.currentTime=(e.clientX-r.left)/r.width*(vm.duration||119)};
+vm.ontimeupdate=()=>{const t=vm.currentTime,d=vm.duration||118.7;$('#vprog').style.width=(t/d*100)+'%';$('#vtime').textContent=fmtT(t)+' / '+fmtT(d);
+  let c=-1;LT.forEach((x,i)=>{if(t>=x-.15)c=i});[...lyr.children].forEach((p,i)=>{p.classList.toggle('cur',i===c);p.classList.toggle('done',i<c)});
+  if(c>=0&&c!==lyr._c){lyr._c=c;const p=lyr.children[c];lyr.scrollTo({top:p.offsetTop-lyr.clientHeight/2+p.offsetHeight/2,behavior:'smooth'})}};
+vm.onseeked=()=>{lyr._c=-1};
+(function anim(){const on=!vm.paused,talk=on&&SEGS.some(s=>vm.currentTime>=s[0]&&vm.currentTime<=s[1]);
+  [...wv.children].forEach((b,i)=>{b.style.height=(on?(talk?10+Math.abs(Math.sin(performance.now()/140+i*.9))*30*Math.random()+6:8):8)+'px'});setTimeout(anim,110)})();
 
 /* confettis */
 const cc=$('#confetti'),cx=cc.getContext('2d');let parts=[];
