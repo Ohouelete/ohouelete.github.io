@@ -96,7 +96,7 @@ body.go .scroll{opacity:1}.scroll::after{content:"";display:block;width:1px;heig
 @keyframes blink{50%{opacity:0}}
 
 /* ---------- vidéo ---------- */
-.video{margin:3rem auto 0;max-width:960px;border-radius:18px;overflow:hidden;box-shadow:0 30px 80px #000a;border:1px solid #ffffff22}
+.video{margin:3rem auto 0;max-width:1200px;border-radius:18px;overflow:hidden;box-shadow:0 30px 80px #000a;border:1px solid #ffffff22}
 .video video,.video iframe{width:100%;aspect-ratio:16/9;display:block;background:#000;border:0}
 
 /* ---------- mur ---------- */
@@ -302,7 +302,7 @@ function playMusic(){bgm.play().then(()=>mb.classList.add('playing')).catch(()=>
 mb.onclick=()=>{if(bgm.paused)playMusic();else{bgm.pause();mb.classList.remove('playing')}};
 const ytId=(CONFIG.youtube.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/)||[])[1];
 const vb=$('#videobox');
-if(ytId){vb.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${ytId}?rel=0&modestbranding=1" title="Narcy, le montage" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+if(ytId){vb.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${ytId}?rel=0&modestbranding=1&vq=hd1080&playsinline=1" title="Narcy, le montage" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
   new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!bgm.paused){bgm.pause();mb.classList.remove('playing')}}),{threshold:.6}).observe(vb);}
 else{vb.innerHTML='<video id="vid" src="montage-narcy.mp4" poster="affiche.jpg" controls playsinline preload="metadata"></video>';
   $('#vid').addEventListener('play',()=>{bgm.pause();mb.classList.remove('playing')});}
