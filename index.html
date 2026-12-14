@@ -36,6 +36,8 @@ nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .btn-ghost{border:1px solid var(--line2);color:var(--text)}
 .btn-ghost:hover{color:var(--text)}
 .btn-sm{padding:10px 16px;border-radius:8px;font-size:15px}
+.btn-mail{display:inline-flex;align-items:center;gap:10px;}
+.btn-mail .gm{flex:none}
 .hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding-top:64px;padding-bottom:96px}
 .hero-text{flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:24px}
 .photo{width:128px;height:128px;border-radius:50%;border:2px solid var(--accent);background:var(--panel);display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;color:var(--muted);overflow:hidden}
@@ -71,10 +73,38 @@ h2{margin:0;font-size:clamp(34px,5vw,44px);line-height:1.1}
 .tag{font-size:12px;padding:4px 10px;border:1px solid var(--line2);border-radius:999px;color:var(--soft)}
 .skill{flex:1 1 260px;min-width:0;border-top:2px solid var(--accent);padding-top:20px;display:flex;flex-direction:column;gap:8px}
 .skill h3{margin:0;font-size:20px}.skill p{margin:0;color:var(--soft)}
-.row{display:flex;flex-wrap:wrap;gap:8px 32px;padding:24px 0;border-bottom:1px solid var(--line)}
-.row .when{flex:0 0 200px;font-size:14px;color:var(--muted)}
-.row div{flex:1 1 400px;min-width:0}
-.row h3{margin:0;font-size:19px;font-weight:500}.row p{margin:0;color:var(--soft)}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--nav);font:500 13px 'JetBrains Mono',monospace;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.filters button:focus-visible,.chart button:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+.tl{position:relative;padding-left:44px;max-width:860px}
+.tl::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl-fill{position:absolute;left:11px;top:6px;width:2px;height:0;background:var(--accent);box-shadow:0 0 12px rgba(126,224,181,.45)}
+.tl-item{position:relative;padding-bottom:48px;opacity:.3;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.tl-item:last-child{padding-bottom:0}
+.tl-item.in{opacity:1;transform:none}
+.tl-item[hidden]{display:none}
+.tl-dot{position:absolute;left:-44px;top:4px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:2px solid var(--line2);display:flex;align-items:center;justify-content:center;transition:border-color .4s}
+.tl-dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--line2);transition:background .4s}
+.tl-item.in .tl-dot{border-color:var(--accent)}.tl-item.in .tl-dot::after{background:var(--accent)}
+.tl-top{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.tl-when{font-size:13px;color:var(--muted)}
+.kind{font-size:11px;padding:2px 9px;border-radius:999px;border:1px solid}
+.kind-job{color:var(--accent);border-color:rgba(126,224,181,.5)}
+.kind-proj{color:#C9A2F2;border-color:rgba(201,162,242,.5)}
+.kind-role{color:var(--accent2);border-color:rgba(127,167,245,.5)}
+.kind-edu{color:#E8C27A;border-color:rgba(232,194,122,.5)}
+.tl-item h3{margin:8px 0 2px;font-size:22px;line-height:1.25}
+.tl-org{margin:0;color:var(--soft);font-weight:500}
+.tl-item ul{margin:12px 0 0;padding-left:20px;color:var(--soft);display:flex;flex-direction:column;gap:6px}
+.chart-bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-top:12px}
+.chart-bar .eq{font-size:13px;color:var(--soft)}
+.chart-bar .eq b{color:var(--accent);font-weight:500}
+.chart button{min-height:40px;padding:6px 14px;border-radius:8px;border:1px solid var(--line2);background:transparent;color:var(--text);font:500 13px 'JetBrains Mono',monospace;cursor:pointer}
+.chart button:hover{border-color:var(--accent);color:var(--accent)}
+#reg{width:100%;height:230px;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--muted);padding-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 .contact{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:56px 40px;display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between}
 .contact > div:first-child{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:12px}
 .contact h2{font-size:clamp(30px,4vw,40px);line-height:1.15}
@@ -88,8 +118,8 @@ footer{padding-top:24px;padding-bottom:24px;border-top:1px solid var(--line);fon
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes fade{to{opacity:1}}
 @keyframes rise{to{opacity:1;transform:none}}
-@media (max-width:600px){.contact{padding:36px 24px}.row .when{flex-basis:100%}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.draw,.dot,.rise{animation:none;opacity:1;transform:none;stroke-dashoffset:0}.card,.btn,.navlink{transition:none}}
+@media (max-width:600px){.contact{padding:36px 24px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tl-item{opacity:1;transform:none;transition:none}.draw,.dot,.rise{animation:none;opacity:1;transform:none;stroke-dashoffset:0}.card,.btn,.navlink{transition:none}}
 </style>
 </head>
 <body>
@@ -122,15 +152,13 @@ footer{padding-top:24px;padding-bottom:24px;border-top:1px solid var(--line);fon
     </div>
   </div>
   <div class="card chart">
-    <div class="chart-head mono"><span>indices_mondiaux.csv</span><span>t →</span></div>
-    <svg viewBox="0 0 400 220" width="100%" aria-hidden="true">
-      <g stroke="#2A323D" stroke-width="1"><line x1="0" y1="55" x2="400" y2="55"/><line x1="0" y1="110" x2="400" y2="110"/><line x1="0" y1="165" x2="400" y2="165"/></g>
-      <polyline class="draw" fill="none" stroke="#5B6675" stroke-width="2" points="0,150 40,140 80,148 120,120 160,128 200,104 240,112 280,88 320,96 360,72 400,80"/>
-      <polyline class="draw d2" fill="none" stroke="#7FA7F5" stroke-width="2" points="0,170 40,162 80,150 120,158 160,138 200,142 240,124 280,130 320,110 360,116 400,98"/>
-      <polyline class="draw d3" fill="none" stroke="#7EE0B5" stroke-width="3" points="0,120 40,112 80,96 120,104 160,80 200,86 240,62 280,70 320,48 360,54 400,34"/>
-      <circle class="dot" cx="400" cy="34" r="5" fill="#7EE0B5"/>
-    </svg>
-    <div class="chart-foot mono"><span>Python</span><span>R</span><span>Stata 17</span></div>
+    <div class="chart-head mono"><span>regression.R</span><span data-i18n="chartN">n = 60 · données simulées</span></div>
+    <svg id="reg" role="img" data-i18n-attr="aria-label:chartAria" aria-label="Nuage de points simulé avec sa droite de régression et son intervalle de confiance à 95 %"></svg>
+    <div class="legend mono"><span><i style="background:#C5CED9"></i><span data-i18n="lgPts">observations</span></span><span><i style="background:#7EE0B5"></i><span data-i18n="lgFit">droite des moindres carrés</span></span><span><i style="background:rgba(126,224,181,.25)"></i><span data-i18n="lgBand">IC à 95 %</span></span></div>
+    <div class="chart-bar">
+      <span class="eq mono" id="eq"></span>
+      <button type="button" id="resample" data-i18n="resample">Rééchantillonner ↻</button>
+    </div>
   </div>
 </div>
 
@@ -166,7 +194,8 @@ footer{padding-top:24px;padding-bottom:24px;border-top:1px solid var(--line);fon
     <p class="kicker mono">04 / <span data-i18n="pathKicker">parcours</span></p>
     <h2 class="display" data-i18n="pathTitle">Parcours</h2>
   </div>
-  <div id="path"></div>
+  <div class="filters" id="filters" role="group" aria-label="Filtrer le parcours"></div>
+  <div class="tl" id="path"><div class="tl-fill" id="tlFill"></div></div>
 </section>
 
 <section id="contact" class="wrap">
@@ -177,7 +206,7 @@ footer{padding-top:24px;padding-bottom:24px;border-top:1px solid var(--line);fon
       <p data-i18n="contactSub">Écris-moi, je réponds rapidement.</p>
     </div>
     <div class="actions">
-      <a class="btn btn-primary" href="mailto:contact@marckland.com">contact@marckland.com</a>
+      <a class="btn btn-primary btn-mail" href="mailto:amarckland@gmail.com" aria-label="M'écrire sur Gmail"><svg class="gm" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M3 7.5V18a1.5 1.5 0 0 0 1.5 1.5H7V11l5 3.75L17 11v8.5h2.5A1.5 1.5 0 0 0 21 18V7.5a2 2 0 0 0-3.2-1.6L12 10.25 6.2 5.9A2 2 0 0 0 3 7.5Z"/></svg>Gmail</a>
       <a class="btn btn-ghost" href="https://www.linkedin.com/in/ohou%C3%A9l%C3%A9t%C3%A9-marck-land-ahouansou-6b6b03239" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn btn-ghost" href="https://github.com/Ohouelete" target="_blank" rel="noopener">GitHub</a>
     </div>
@@ -206,7 +235,18 @@ const T = {
     skillsKicker: 'compétences', skillsTitle: 'Ce que je maîtrise',
     skills: [ ['Langages et outils', 'Python, R, SAS, SQL, Stata, Power BI, Git'], ['Modélisation', 'Modèles mixtes, régression linéaire et logistique, séries temporelles, apprentissage automatique'], ['Économétrie', 'Données de panel, Newey-West, causalité de Granger'], ['Enquêtes et données', "Méthodologie d'enquête, validation de données, MongoDB, Neo4j"] ],
     pathKicker: 'parcours', pathTitle: 'Parcours',
-    path: [ ['Mai – août 2026', 'Assistant de recherche, analyse de données financières', 'Université Laval'], ['Mai 2025 – août 2026', 'Conseiller en recherche, enquête et sondage client', 'CNESST'], ['Janv. 2024 – mai 2026', 'Auxiliaire d\'enseignement', 'Université Laval'], ['2023 – 2026', 'Baccalauréat en statistique et science des données', 'Université Laval'] ],
+    chartN: 'n = 60 · données simulées', chartAria: 'Nuage de points simulé avec sa droite de régression et son intervalle de confiance à 95 %', lgPts: 'observations', lgFit: 'droite des moindres carrés', lgBand: 'IC à 95 %', resample: 'Rééchantillonner ↻',
+    all: 'Tout',
+    kinds: { job: 'Emploi', proj: 'Projet', role: 'Engagement', edu: 'Formation' },
+    path: [
+      { k: 'job', when: 'Mai – août 2026', role: 'Assistant de recherche, analyse de données financières', org: 'Université Laval', pts: ['Projet de recherche sur la prédictibilité internationale des rendements boursiers', 'Traitement, validation et analyse de bases de données financières longitudinales couvrant 11 pays industrialisés', 'Modèles économétriques hors échantillon, régressions Newey-West et tests de causalité de Granger'] },
+      { k: 'job', when: 'Mai 2025 – août 2026', role: 'Conseiller en recherche, enquête et sondage client', org: 'CNESST', pts: ["Préparation, nettoyage, codage et validation de données d'enquêtes et de sondages", "Conception, programmation et validation de questionnaires d'enquête", 'Analyses statistiques en SAS et Excel, tableaux et indicateurs pour soutenir la prise de décision'] },
+      { k: 'role', when: '2025 – 2026', role: 'Représentant étudiant', org: 'Association des statisticiennes et statisticiens du Québec (ASSQ)', pts: [] },
+      { k: 'proj', when: '2024 – 2025', role: "Projet de fin d'études : transitions de soins pour personnes âgées", org: 'Laboratoire vivant CONSTELLATIONS, Université Laval', pts: ['Analyse longitudinale de 103 dyades usager–proche aidant', 'Fardeau du proche aidant, qualité de vie, visites à l\'urgence (régression de Poisson), relation avec l\'équipe de soins', 'Outil : R'] },
+      { k: 'job', when: 'Janv. 2024 – mai 2026', role: "Auxiliaire d'enseignement", org: 'Université Laval', pts: ["Correction et évaluation d'examens en probabilités, statistique et mathématiques", "Soutien aux étudiants dans l'application des concepts quantitatifs"] },
+      { k: 'edu', when: '2023 – 2026', role: 'Baccalauréat en statistique et science des données', org: 'Université Laval', pts: ["Bourse d'excellence, étudiant de l'international (2024)"] },
+      { k: 'edu', when: '2020 – 2023', role: 'Classe préparatoire aux grandes écoles (maths-physique)', org: 'Institut de Mathématiques et de Sciences Physiques (IMSP), Bénin', pts: [] }
+    ],
     contactTitle: 'Un projet, un poste, une question ?', contactSub: 'Écris-moi, je réponds rapidement.'
   },
   en: {
@@ -226,7 +266,18 @@ const T = {
     skillsKicker: 'skills', skillsTitle: 'What I do well',
     skills: [ ['Languages & tools', 'Python, R, SAS, SQL, Stata, Power BI, Git'], ['Modeling', 'Mixed models, linear and logistic regression, time series, machine learning'], ['Econometrics', 'Panel data, Newey-West, Granger causality'], ['Surveys & data', 'Survey methodology, data validation, MongoDB, Neo4j'] ],
     pathKicker: 'experience', pathTitle: 'Experience',
-    path: [ ['May – Aug 2026', 'Research assistant, financial data analysis', 'Université Laval'], ['May 2025 – Aug 2026', 'Research, survey and client polling advisor', 'CNESST'], ['Jan 2024 – May 2026', 'Teaching assistant', 'Université Laval'], ['2023 – 2026', 'B.Sc. in Statistics and Data Science', 'Université Laval'] ],
+    chartN: 'n = 60 · simulated data', chartAria: 'Simulated scatter plot with its regression line and 95% confidence band', lgPts: 'observations', lgFit: 'least-squares line', lgBand: '95% CI', resample: 'Resample ↻',
+    all: 'All',
+    kinds: { job: 'Work', proj: 'Project', role: 'Involvement', edu: 'Education' },
+    path: [
+      { k: 'job', when: 'May – Aug 2026', role: 'Research assistant, financial data analysis', org: 'Université Laval', pts: ['Research project on the international predictability of stock returns', 'Processed, validated and analyzed longitudinal financial databases covering 11 industrialized countries', 'Out-of-sample econometric models, Newey-West regressions and Granger causality tests'] },
+      { k: 'job', when: 'May 2025 – Aug 2026', role: 'Research, survey and client polling advisor', org: 'CNESST', pts: ['Prepared, cleaned, coded and validated survey and poll data', 'Designed, programmed and validated survey questionnaires', 'Statistical analyses in SAS and Excel, tables and indicators to support decision-making'] },
+      { k: 'role', when: '2025 – 2026', role: 'Student representative', org: 'Quebec association of statisticians (ASSQ)', pts: [] },
+      { k: 'proj', when: '2024 – 2025', role: 'Capstone: care transitions for older adults', org: 'CONSTELLATIONS living lab, Université Laval', pts: ['Longitudinal analysis of 103 patient–caregiver dyads', 'Caregiver burden, quality of life, emergency visits (Poisson regression), relationship with the care team', 'Tool: R'] },
+      { k: 'job', when: 'Jan 2024 – May 2026', role: 'Teaching assistant', org: 'Université Laval', pts: ['Graded exams in probability, statistics and mathematics', 'Helped students apply quantitative concepts'] },
+      { k: 'edu', when: '2023 – 2026', role: 'B.Sc. in Statistics and Data Science', org: 'Université Laval', pts: ['Excellence scholarship for international students (2024)'] },
+      { k: 'edu', when: '2020 – 2023', role: 'Preparatory classes for the grandes écoles (math-physics)', org: 'Institut de Mathématiques et de Sciences Physiques (IMSP), Benin', pts: [] }
+    ],
     contactTitle: 'A project, a role, a question?', contactSub: 'Drop me a line, I reply quickly.'
   }
 };
@@ -275,15 +326,93 @@ function render(lang) {
     return s;
   }));
 
-  const path = document.getElementById('path');
-  path.replaceChildren(...t.path.map(([when, role, org]) => {
-    const r = el('div', 'row');
-    const d = el('div');
-    d.append(el('h3', null, role), el('p', null, org));
-    r.append(el('span', 'when mono', when), d);
-    return r;
+  const filters = document.getElementById('filters');
+  filters.replaceChildren(...['all', 'job', 'proj', 'role', 'edu'].map(k => {
+    const b = el('button', null, k === 'all' ? t.all : t.kinds[k]);
+    b.type = 'button';
+    b.setAttribute('aria-pressed', String(k === kindFilter));
+    b.addEventListener('click', () => { kindFilter = k; render(lang); });
+    return b;
   }));
+
+  const path = document.getElementById('path');
+  const fill = document.getElementById('tlFill');
+  path.replaceChildren(fill, ...t.path.map(p => {
+    const it = el('article', 'tl-item');
+    it.hidden = kindFilter !== 'all' && p.k !== kindFilter;
+    const top = el('div', 'tl-top');
+    top.append(el('span', 'tl-when mono', p.when), el('span', 'kind mono kind-' + p.k, t.kinds[p.k]));
+    it.append(el('span', 'tl-dot'), top, el('h3', 'display', p.role), el('p', 'tl-org', p.org));
+    if (p.pts.length) {
+      const ul = el('ul');
+      p.pts.forEach(x => ul.append(el('li', null, x)));
+      it.append(ul);
+    }
+    return it;
+  }));
+  updatePath();
+  drawReg(1);
 }
+
+let kindFilter = 'all';
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function updatePath() {
+  const path = document.getElementById('path');
+  const r = path.getBoundingClientRect(), mark = window.innerHeight * 0.6;
+  document.getElementById('tlFill').style.height = Math.max(0, Math.min(r.height - 12, mark - r.top)) + 'px';
+  path.querySelectorAll('.tl-item').forEach(it => it.classList.toggle('in', reduceMotion || it.getBoundingClientRect().top < mark));
+}
+window.addEventListener('scroll', updatePath, { passive: true });
+window.addEventListener('resize', updatePath);
+
+/* Graphique du haut : régression sur données simulées */
+const NS = 'http://www.w3.org/2000/svg';
+let regSeed = 4, regBusy = false, regAnim = 0, cloud = [];
+function rng(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+function gauss(r) { let u = 0; while (!u) u = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * r()); }
+function makeCloud() { const r = rng(regSeed); cloud = []; for (let i = 0; i < 60; i++) { const x = r(); cloud.push([x, 0.22 + 0.55 * x + 0.11 * gauss(r)]); } }
+function drawReg(p) {
+  const svg = document.getElementById('reg');
+  if (!svg || !cloud.length) return;
+  const W = svg.clientWidth || 380, H = 230, n = cloud.length;
+  const mx = cloud.reduce((a, c) => a + c[0], 0) / n, my = cloud.reduce((a, c) => a + c[1], 0) / n;
+  let sxx = 0, sxy = 0, syy = 0;
+  cloud.forEach(([x, y]) => { sxx += (x - mx) ** 2; sxy += (x - mx) * (y - my); syy += (y - my) ** 2; });
+  const b = sxy / sxx, a = my - b * mx;
+  let sse = 0; cloud.forEach(([x, y]) => { sse += (y - a - b * x) ** 2; });
+  const se = Math.sqrt(sse / (n - 2)), r2 = 1 - sse / syy;
+  const X = x => 6 + x * (W - 12), Y = y => H - 8 - Math.max(-0.1, Math.min(1.1, y)) / 1.2 * (H - 16) - (H - 16) * 0.08;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.replaceChildren();
+  const add = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); svg.append(e); return e; };
+  [0.25, 0.5, 0.75].forEach(g => add('line', { x1: 0, x2: W, y1: Y(g), y2: Y(g), stroke: '#2A323D' }));
+  const k = Math.min(1, p * 1.7);
+  cloud.forEach(([x, y], i) => { const v = Math.min(1, Math.max(0, k * n - i)); if (v > 0) add('circle', { cx: X(x), cy: Y(y) - (1 - v) * 24, r: 3.5, fill: '#C5CED9', opacity: (0.8 * v).toFixed(2) }); });
+  const q = Math.max(0, (p - 0.55) / 0.45);
+  if (q > 0) {
+    const top = [], bot = [];
+    for (let i = 0; i <= 40; i++) { const x = i / 40, h = 2.0 * se * Math.sqrt(1 / n + (x - mx) ** 2 / sxx) * q; top.push(X(x) + ',' + Y(a + b * x + h)); bot.unshift(X(x) + ',' + Y(a + b * x - h)); }
+    add('polygon', { points: top.concat(bot).join(' '), fill: 'rgba(126,224,181,.22)' });
+    add('line', { x1: X(0), y1: Y(a), x2: X(q), y2: Y(a + b * q), stroke: '#7EE0B5', 'stroke-width': 3, 'stroke-linecap': 'round' });
+  }
+  const eq = document.getElementById('eq');
+  eq.replaceChildren();
+  if (q >= 1) {
+    eq.append('ŷ = ' + a.toFixed(2) + ' + ' + b.toFixed(2) + 'x · R² = ');
+    eq.append(el('b', null, r2.toFixed(2)));
+  }
+}
+function playReg() {
+  cancelAnimationFrame(regAnim);
+  makeCloud();
+  if (reduceMotion) { drawReg(1); return; }
+  regBusy = true;
+  const t0 = performance.now();
+  const step = now => { const p = Math.min(1, (now - t0) / 2000); drawReg(p); if (p < 1) regAnim = requestAnimationFrame(step); else regBusy = false; };
+  regAnim = requestAnimationFrame(step);
+}
+document.getElementById('resample').addEventListener('click', () => { regSeed += 1; playReg(); });
+new ResizeObserver(() => { if (!regBusy) drawReg(1); }).observe(document.getElementById('reg'));
 
 let lang = 'fr';
 try { const saved = localStorage.getItem('lang'); if (saved === 'fr' || saved === 'en') lang = saved; } catch (e) {}
@@ -293,7 +422,9 @@ document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click'
   render(lang);
 }));
 document.getElementById('year').textContent = new Date().getFullYear();
+makeCloud();
 render(lang);
+playReg();
 </script>
 </body>
 </html>
