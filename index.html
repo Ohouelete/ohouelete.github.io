@@ -167,11 +167,11 @@ footer{padding-top:24px;padding-bottom:24px;border-top:1px solid var(--line);fon
   <a class="logo mono" href="#accueil">marck-land<span>_</span></a>
   <nav data-i18n-attr="aria-label:navLabel" aria-label="Navigation principale">
     <a class="navlink" href="#apropos" data-i18n="navAbout">À propos</a>
+    <a class="navlink" href="#parcours" data-i18n="navPath">Parcours</a>
     <a class="navlink" href="#projets" data-i18n="navProjects">Projets</a>
     <a class="navlink" href="#competences" data-i18n="navSkills">Compétences</a>
-    <a class="navlink" href="#services" data-i18n="navServices">Services</a>
-    <a class="navlink" href="#parcours" data-i18n="navPath">Parcours</a>
     <a class="navlink" href="#implication" data-i18n="navLead">Implication</a>
+    <a class="navlink" href="#services" data-i18n="navServices">Services</a>
     <div class="lang" role="group" aria-label="Langue / Language">
       <button type="button" data-lang="fr" aria-pressed="true">FR</button>
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -214,9 +214,18 @@ footer{padding-top:24px;padding-bottom:24px;border-top:1px solid var(--line);fon
   </div>
 </section>
 
+<section id="parcours" class="wrap stack">
+  <div class="sec-head">
+    <p class="kicker mono">02 / <span data-i18n="pathKicker">parcours</span></p>
+    <h2 class="display" data-i18n="pathTitle">Parcours</h2>
+  </div>
+  <div class="filters" id="filters" role="group" aria-label="Filtrer le parcours"></div>
+  <div class="tl" id="path"><div class="tl-fill" id="tlFill"></div></div>
+</section>
+
 <section id="projets" class="wrap stack">
   <div class="sec-head">
-    <p class="kicker mono">02 / <span data-i18n="projKicker">projets</span></p>
+    <p class="kicker mono">03 / <span data-i18n="projKicker">projets</span></p>
     <h2 class="display" data-i18n="projTitle">Projets choisis</h2>
   </div>
   <div class="grid" id="projects"></div>
@@ -224,36 +233,27 @@ footer{padding-top:24px;padding-bottom:24px;border-top:1px solid var(--line);fon
 
 <section id="competences" class="wrap stack">
   <div class="sec-head">
-    <p class="kicker mono">03 / <span data-i18n="skillsKicker">compétences</span></p>
+    <p class="kicker mono">04 / <span data-i18n="skillsKicker">compétences</span></p>
     <h2 class="display" data-i18n="skillsTitle">Ce que je maîtrise</h2>
   </div>
   <div class="grid" id="skills"></div>
 </section>
 
+<section id="implication" class="wrap stack">
+  <div class="sec-head">
+    <p class="kicker mono">05 / <span data-i18n="leadKicker">implication</span></p>
+    <h2 class="display" data-i18n="leadTitle">Implication et leadership</h2>
+  </div>
+  <div class="lead-list" id="lead"></div>
+</section>
+
 <section id="services" class="wrap stack">
   <div class="sec-head">
-    <p class="kicker mono">04 / <span data-i18n="svcKicker">services</span></p>
+    <p class="kicker mono">06 / <span data-i18n="svcKicker">services</span></p>
     <h2 class="display" data-i18n="svcTitle">Je peux vous aider</h2>
   </div>
   <div class="grid" id="svcs"></div>
   <div class="svc-cta"><p data-i18n="svcCtaText">Une enquête à lancer, des données à analyser, un rapport à automatiser ? Parlons de votre projet.</p><a class="btn btn-primary" href="#projet" data-i18n="svcCta">Discuter d'un projet</a></div>
-</section>
-
-<section id="parcours" class="wrap stack">
-  <div class="sec-head">
-    <p class="kicker mono">05 / <span data-i18n="pathKicker">parcours</span></p>
-    <h2 class="display" data-i18n="pathTitle">Parcours</h2>
-  </div>
-  <div class="filters" id="filters" role="group" aria-label="Filtrer le parcours"></div>
-  <div class="tl" id="path"><div class="tl-fill" id="tlFill"></div></div>
-</section>
-
-<section id="implication" class="wrap stack">
-  <div class="sec-head">
-    <p class="kicker mono">06 / <span data-i18n="leadKicker">implication</span></p>
-    <h2 class="display" data-i18n="leadTitle">Implication et leadership</h2>
-  </div>
-  <div class="lead-list" id="lead"></div>
 </section>
 
 <section id="contact" class="wrap">
