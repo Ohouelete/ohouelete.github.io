@@ -113,6 +113,25 @@ h2{margin:0;font-size:clamp(34px,5vw,44px);line-height:1.1}
 #reg{width:100%;height:230px;display:block}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--muted);padding-top:8px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.open{text-decoration:none;display:inline-flex;align-items:center;gap:10px;align-self:flex-start;font-size:13px;color:var(--soft);border:1px solid var(--line2);border-radius:999px;padding:6px 14px}
+.open:hover{color:var(--text);border-color:var(--accent)}
+.open i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(126,224,181,.18)}
+.svc{flex:1 1 250px;min-width:0;padding:26px;display:flex;flex-direction:column;gap:10px}
+.svc .ic{width:40px;height:40px;border-radius:10px;background:rgba(126,224,181,.12);color:var(--accent);display:flex;align-items:center;justify-content:center}
+.svc h3{margin:4px 0 0;font-size:21px;line-height:1.25}.svc p{margin:0;color:var(--soft);font-size:16px}
+.svc-cta{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;padding:24px 28px;border:1px dashed var(--line2);border-radius:16px}
+.svc-cta p{margin:0;color:var(--soft);flex:1 1 360px}
+.pform{flex:1 1 100%;display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--line);padding-top:28px}
+.pform h3{margin:0;font-size:22px}
+.prow{display:flex;flex-wrap:wrap;gap:14px}.prow > label{flex:1 1 220px;min-width:0}
+.pform label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--soft)}
+.pform input,.pform select,.pform textarea{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line2);background:var(--bg);color:var(--text);font:16px 'IBM Plex Sans',sans-serif}
+.pform textarea{min-height:130px;resize:vertical}
+.pform input:focus,.pform select:focus,.pform textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+.pform .foot{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.pform small{color:var(--muted);font-size:14px}.pform small.err{color:#F2A89C}.pform small.ok{color:var(--accent)}
+.pform button{border:0;cursor:pointer;font:500 16px 'IBM Plex Sans',sans-serif}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .contact{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:56px 40px;display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between}
 .contact > div:first-child{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:12px}
 .contact h2{font-size:clamp(30px,4vw,40px);line-height:1.15}
@@ -138,6 +157,7 @@ footer{padding-top:24px;padding-bottom:24px;border-top:1px solid var(--line);fon
     <a class="navlink" href="#apropos" data-i18n="navAbout">À propos</a>
     <a class="navlink" href="#projets" data-i18n="navProjects">Projets</a>
     <a class="navlink" href="#competences" data-i18n="navSkills">Compétences</a>
+    <a class="navlink" href="#services" data-i18n="navServices">Services</a>
     <a class="navlink" href="#parcours" data-i18n="navPath">Parcours</a>
     <div class="lang" role="group" aria-label="Langue / Language">
       <button type="button" data-lang="fr" aria-pressed="true">FR</button>
@@ -151,6 +171,7 @@ footer{padding-top:24px;padding-bottom:24px;border-top:1px solid var(--line);fon
 <div id="accueil" class="wrap hero">
   <div class="hero-text">
     <div class="photo rise"><img src="photo.jpg" alt="Marck-Land" width="128" height="128"></div>
+    <a class="open mono rise r2" href="#services"><i></i><span data-i18n="openBadge">Ouvert aux postes et aux mandats ponctuels</span></a>
     <p class="kicker mono rise r2" data-i18n="kicker">// statistique · science des données · Québec</p>
     <h1 class="display rise r3">Marck-Land</h1>
     <p class="tagline rise r4" data-i18n="tagline">Je transforme des données d'enquête et des séries financières en analyses claires et en outils automatisés.</p>
@@ -197,9 +218,18 @@ footer{padding-top:24px;padding-bottom:24px;border-top:1px solid var(--line);fon
   <div class="grid" id="skills"></div>
 </section>
 
+<section id="services" class="wrap stack">
+  <div class="sec-head">
+    <p class="kicker mono">04 / <span data-i18n="svcKicker">services</span></p>
+    <h2 class="display" data-i18n="svcTitle">Je peux vous aider</h2>
+  </div>
+  <div class="grid" id="svcs"></div>
+  <div class="svc-cta"><p data-i18n="svcCtaText">Une enquête à lancer, des données à analyser, un rapport à automatiser ? Parlons de votre projet.</p><a class="btn btn-primary" href="#projet" data-i18n="svcCta">Discuter d'un projet</a></div>
+</section>
+
 <section id="parcours" class="wrap stack">
   <div class="sec-head">
-    <p class="kicker mono">04 / <span data-i18n="pathKicker">parcours</span></p>
+    <p class="kicker mono">05 / <span data-i18n="pathKicker">parcours</span></p>
     <h2 class="display" data-i18n="pathTitle">Parcours</h2>
   </div>
   <div class="filters" id="filters" role="group" aria-label="Filtrer le parcours"></div>
@@ -209,8 +239,8 @@ footer{padding-top:24px;padding-bottom:24px;border-top:1px solid var(--line);fon
 <section id="contact" class="wrap">
   <div class="contact">
     <div>
-      <p class="kicker mono">05 / contact</p>
-      <h2 class="display" data-i18n="contactTitle">Un projet, un poste, une question ?</h2>
+      <p class="kicker mono">06 / contact</p>
+      <h2 class="display" data-i18n="contactTitle">Un projet, un poste, une question&nbsp;?</h2>
       <p data-i18n="contactSub">Écris-moi, je réponds rapidement.</p>
     </div>
     <div class="actions">
@@ -218,6 +248,20 @@ footer{padding-top:24px;padding-bottom:24px;border-top:1px solid var(--line);fon
       <a class="btn btn-ghost" href="https://www.linkedin.com/in/ohou%C3%A9l%C3%A9t%C3%A9-marck-land-ahouansou-6b6b03239" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn btn-ghost" href="https://github.com/Ohouelete" target="_blank" rel="noopener">GitHub</a>
     </div>
+    <form class="pform" id="projet" novalidate>
+      <h3 class="display" data-i18n="fTitle">Discuter d'un projet</h3>
+      <div class="prow">
+        <label><span data-i18n="fName">Nom</span><input name="name" type="text" maxlength="80" autocomplete="name" required></label>
+        <label><span data-i18n="fEmail">Courriel</span><input name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <div class="prow">
+        <label><span data-i18n="fType">Type de besoin</span><select name="type" id="fType"></select></label>
+        <label><span data-i18n="fWhen">Échéance (facultatif)</span><input name="when" type="text" maxlength="80" data-i18n-attr="placeholder:fWhenPh" placeholder="ex. fin janvier"></label>
+      </div>
+      <label><span data-i18n="fMsg">Votre projet</span><textarea name="message" maxlength="4500" required data-i18n-attr="placeholder:fMsgPh" placeholder="Le contexte, les données dont vous disposez, ce que vous aimeriez obtenir…"></textarea></label>
+      <div class="hp" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <div class="foot"><small id="fStatus" role="status" data-i18n="fNote">Je vous réponds par courriel, généralement en moins de 48 heures.</small><button class="btn btn-primary" type="submit" data-i18n="fSend">Envoyer</button></div>
+    </form>
   </div>
 </section>
 </main>
@@ -227,7 +271,8 @@ footer{padding-top:24px;padding-bottom:24px;border-top:1px solid var(--line);fon
 <script>
 const T = {
   fr: {
-    navLabel: 'Navigation principale', navAbout: 'À propos', navProjects: 'Projets', navSkills: 'Compétences', navPath: 'Parcours', navContact: 'Me contacter',
+    navLabel: 'Navigation principale', navAbout: 'À propos', navProjects: 'Projets', navSkills: 'Compétences', navServices: 'Services', navPath: 'Parcours', navContact: 'Me contacter',
+    openBadge: 'Ouvert aux postes et aux mandats ponctuels',
     photo: '[TA PHOTO]',
     kicker: '// statistique · science des données · Québec',
     tagline: "Je transforme des données d'enquête et des séries financières en analyses claires et en outils automatisés.",
@@ -242,6 +287,18 @@ const T = {
     ],
     skillsKicker: 'compétences', skillsTitle: 'Ce que je maîtrise',
     skills: [ ['Langages et outils', 'Python, R, SAS, SQL, Stata, Power BI, Git'], ['Modélisation', 'Modèles mixtes, régression linéaire et logistique, séries temporelles, apprentissage automatique'], ['Économétrie', 'Données de panel, Newey-West, causalité de Granger'], ['Enquêtes et données', "Méthodologie d'enquête, validation de données, MongoDB, Neo4j"] ],
+    svcKicker: 'services', svcTitle: 'Je peux vous aider',
+    svcs: [
+      ['Enquêtes et sondages', "Conception du questionnaire, plan d'échantillonnage, nettoyage et pondération des données, rapport de résultats prêt à diffuser."],
+      ['Analyse statistique', 'Régressions, modèles mixtes, données longitudinales ou de panel, avec des résultats expliqués clairement pour des non-statisticiens.'],
+      ['Automatisation et tableaux de bord', 'Rapports qui se génèrent tout seuls à partir de vos données, tableaux de bord Power BI ou web mis à jour automatiquement.'],
+      ['Mémoires et projets de recherche', 'Choix des méthodes, analyses en R, Python ou Stata, interprétation et mise en forme des résultats.']
+    ],
+    svcCtaText: 'Une enquête à lancer, des données à analyser, un rapport à automatiser ? Parlons de votre projet.', svcCta: "Discuter d'un projet",
+    fTitle: "Discuter d'un projet", fName: 'Nom', fEmail: 'Courriel', fType: 'Type de besoin', fWhen: 'Échéance (facultatif)', fWhenPh: 'ex. fin janvier', fMsg: 'Votre projet', fMsgPh: 'Le contexte, les données dont vous disposez, ce que vous aimeriez obtenir…',
+    fTypes: ['Enquête ou sondage', 'Analyse statistique', 'Automatisation ou tableau de bord', 'Mémoire ou projet de recherche', 'Poste ou recrutement', 'Autre'],
+    fNote: 'Je vous réponds par courriel, généralement en moins de 48 heures.', fSend: 'Envoyer', fSending: 'Envoi…',
+    fErrName: 'Indiquez votre nom.', fErrEmail: 'Vérifiez votre adresse courriel.', fErrMsg: 'Décrivez votre projet en quelques mots.', fErr: "L'envoi n'a pas fonctionné. Réessayez ou écrivez-moi directement.", fOk: 'Merci ! Votre message est bien arrivé. Je vous réponds rapidement.',
     pathKicker: 'parcours', pathTitle: 'Parcours',
     chartN: 'n = 60 · données simulées', chartAria: 'Nuage de points simulé avec sa droite de régression et son intervalle de confiance à 95 %', lgPts: 'observations', lgFit: 'droite des moindres carrés', lgBand: 'IC à 95 %', resample: 'Rééchantillonner ↻',
     all: 'Tout',
@@ -255,10 +312,11 @@ const T = {
       { k: 'edu', when: '2023 – 2026', role: 'Baccalauréat en statistique et science des données', org: 'Université Laval', pts: ["Bourse d'excellence, étudiant de l'international (2024)"] },
       { k: 'edu', when: '2020 – 2023', role: 'Classe préparatoire aux grandes écoles (maths-physique)', org: 'Institut de Mathématiques et de Sciences Physiques (IMSP), Bénin', pts: [] }
     ],
-    contactTitle: 'Un projet, un poste, une question ?', contactSub: 'Écris-moi, je réponds rapidement.'
+    contactTitle: 'Un projet, un poste, une question\u00a0?', contactSub: 'Écris-moi, je réponds rapidement.'
   },
   en: {
-    navLabel: 'Main navigation', navAbout: 'About', navProjects: 'Projects', navSkills: 'Skills', navPath: 'Experience', navContact: 'Contact me',
+    navLabel: 'Main navigation', navAbout: 'About', navProjects: 'Projects', navSkills: 'Skills', navServices: 'Services', navPath: 'Experience', navContact: 'Contact me',
+    openBadge: 'Open to roles and freelance projects',
     photo: '[YOUR PHOTO]',
     kicker: '// statistics · data science · Quebec City',
     tagline: 'I turn survey data and financial time series into clear analyses and automated tools.',
@@ -273,6 +331,18 @@ const T = {
     ],
     skillsKicker: 'skills', skillsTitle: 'What I do well',
     skills: [ ['Languages & tools', 'Python, R, SAS, SQL, Stata, Power BI, Git'], ['Modeling', 'Mixed models, linear and logistic regression, time series, machine learning'], ['Econometrics', 'Panel data, Newey-West, Granger causality'], ['Surveys & data', 'Survey methodology, data validation, MongoDB, Neo4j'] ],
+    svcKicker: 'services', svcTitle: 'How I can help',
+    svcs: [
+      ['Surveys and polls', 'Questionnaire design, sampling plan, data cleaning and weighting, and a results report ready to share.'],
+      ['Statistical analysis', 'Regression, mixed models, longitudinal or panel data, with results explained clearly for non-statisticians.'],
+      ['Automation and dashboards', 'Reports that build themselves from your data, and Power BI or web dashboards that update automatically.'],
+      ['Theses and research projects', 'Choosing methods, analyses in R, Python or Stata, and interpreting and presenting results.']
+    ],
+    svcCtaText: 'A survey to run, data to analyze, a report to automate? Let’s talk about your project.', svcCta: 'Discuss a project',
+    fTitle: 'Discuss a project', fName: 'Name', fEmail: 'Email', fType: 'Type of need', fWhen: 'Deadline (optional)', fWhenPh: 'e.g. end of January', fMsg: 'Your project', fMsgPh: 'The context, the data you have, what you would like to get…',
+    fTypes: ['Survey or poll', 'Statistical analysis', 'Automation or dashboard', 'Thesis or research project', 'Role or recruiting', 'Other'],
+    fNote: 'I reply by email, usually within 48 hours.', fSend: 'Send', fSending: 'Sending…',
+    fErrName: 'Please enter your name.', fErrEmail: 'Please check your email address.', fErrMsg: 'Please describe your project in a few words.', fErr: 'Sending failed. Please try again or email me directly.', fOk: 'Thank you! Your message arrived. I will reply soon.',
     pathKicker: 'experience', pathTitle: 'Experience',
     chartN: 'n = 60 · simulated data', chartAria: 'Simulated scatter plot with its regression line and 95% confidence band', lgPts: 'observations', lgFit: 'least-squares line', lgBand: '95% CI', resample: 'Resample ↻',
     all: 'All',
@@ -334,6 +404,18 @@ function render(lang) {
     return s;
   }));
 
+  const svcs = document.getElementById('svcs');
+  svcs.replaceChildren(...t.svcs.map(([h, d], i) => {
+    const c = el('div', 'card svc');
+    const ic = el('span', 'ic'); ic.innerHTML = SVC_ICONS[i];
+    c.append(ic, el('h3', 'display', h), el('p', null, d));
+    return c;
+  }));
+  const fType = document.getElementById('fType');
+  const keep = fType.selectedIndex;
+  fType.replaceChildren(...t.fTypes.map(x => el('option', null, x)));
+  if (keep >= 0) fType.selectedIndex = keep;
+
   const filters = document.getElementById('filters');
   filters.replaceChildren(...['all', 'job', 'proj', 'role', 'edu'].map(k => {
     const b = el('button', null, k === 'all' ? t.all : t.kinds[k]);
@@ -362,7 +444,31 @@ function render(lang) {
   drawReg(1);
 }
 
+const SVC_ICONS = ["<svg viewBox='0 0 24 24' width='20' height='20' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M9 11l3 3L22 4'/><path d='M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11'/></svg>", "<svg viewBox='0 0 24 24' width='20' height='20' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 3v18h18'/><path d='M7 15l4-4 3 3 6-6'/></svg>", "<svg viewBox='0 0 24 24' width='20' height='20' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='7' height='9' rx='1'/><rect x='14' y='3' width='7' height='5' rx='1'/><rect x='14' y='12' width='7' height='9' rx='1'/><rect x='3' y='16' width='7' height='5' rx='1'/></svg>", "<svg viewBox='0 0 24 24' width='20' height='20' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M2 6h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z'/><path d='M22 6h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z'/></svg>"];
 let kindFilter = 'all';
+
+/* Formulaire « Discuter d'un projet » : même service d'envoi que le blog */
+const FORM_URL = 'https://inglzcjrvhauqoezfbdd.supabase.co/functions/v1/newsletter';
+const FORM_KEY = 'sb_publishable_MXJi2QLnqEBi7rJUQ8sf0g_xBM043Fh';
+document.getElementById('projet').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.target, t = T[lang], st = document.getElementById('fStatus'), btn = f.querySelector('button');
+  const v = { name: f.name.value.trim(), email: f.email.value.trim(), msg: f.message.value.trim() };
+  const bad = (m, field) => { st.className = 'err'; st.textContent = m; field.focus(); };
+  if (!v.name) return bad(t.fErrName, f.name);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email)) return bad(t.fErrEmail, f.email);
+  if (v.msg.length < 5) return bad(t.fErrMsg, f.message);
+  const message = '[Portfolio · ' + f.type.value + ']' + (f.when.value.trim() ? '\nÉchéance : ' + f.when.value.trim() : '') + '\n\n' + v.msg;
+  btn.disabled = true; st.className = ''; st.textContent = t.fSending;
+  try {
+    const r = await fetch(FORM_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: FORM_KEY, Authorization: 'Bearer ' + FORM_KEY },
+      body: JSON.stringify({ action: 'contact', name: v.name, email: v.email, message, website: f.website.value }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || d.error) throw new Error(d.error || 'erreur');
+    f.message.value = ''; f.when.value = ''; st.className = 'ok'; st.textContent = t.fOk;
+  } catch (err) { st.className = 'err'; st.textContent = (err && err.message && err.message !== 'erreur' && err.message !== 'Failed to fetch') ? err.message : t.fErr; }
+  btn.disabled = false;
+});
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function updatePath() {
   const path = document.getElementById('path');
