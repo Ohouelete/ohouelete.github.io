@@ -132,6 +132,18 @@ h2{margin:0;font-size:clamp(34px,5vw,44px);line-height:1.1}
 .pform small{color:var(--muted);font-size:14px}.pform small.err{color:#F2A89C}.pform small.ok{color:var(--accent)}
 .pform button{border:0;cursor:pointer;font:500 16px 'IBM Plex Sans',sans-serif}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.lead-list{display:flex;flex-direction:column;gap:20px;max-width:860px}
+.lead{padding:28px;display:flex;flex-direction:column;gap:14px}
+.lead .org{margin:0;font-size:13px;color:var(--accent)}
+.lead h3{margin:0;font-size:22px;line-height:1.25}
+.lead .roles{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.lead .roles li{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;justify-content:space-between;border-left:2px solid var(--line2);padding-left:14px}
+.lead .roles b{font-weight:500}.lead .roles span{font-size:13px;color:var(--muted)}
+.lead .roles li.now{border-left-color:var(--accent)}
+.lead p.d{margin:0;color:var(--soft)}
+.aw{display:flex;flex-direction:column;gap:12px;max-width:860px}
+.aw-item{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;padding:18px 22px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.aw-item .y{font-size:13px;color:var(--accent);min-width:48px}.aw-item b{font-weight:500;flex:1 1 300px}.aw-item span{color:var(--soft);font-size:15px}
 .contact{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:56px 40px;display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between}
 .contact > div:first-child{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:12px}
 .contact h2{font-size:clamp(30px,4vw,40px);line-height:1.15}
@@ -159,6 +171,7 @@ footer{padding-top:24px;padding-bottom:24px;border-top:1px solid var(--line);fon
     <a class="navlink" href="#competences" data-i18n="navSkills">Compétences</a>
     <a class="navlink" href="#services" data-i18n="navServices">Services</a>
     <a class="navlink" href="#parcours" data-i18n="navPath">Parcours</a>
+    <a class="navlink" href="#implication" data-i18n="navLead">Implication</a>
     <div class="lang" role="group" aria-label="Langue / Language">
       <button type="button" data-lang="fr" aria-pressed="true">FR</button>
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -177,7 +190,6 @@ footer{padding-top:24px;padding-bottom:24px;border-top:1px solid var(--line);fon
     <p class="tagline rise r4" data-i18n="tagline">Je transforme des données d'enquête et des séries financières en analyses claires et en outils automatisés.</p>
     <div class="actions rise r5">
       <a class="btn btn-primary" href="#projets" data-i18n="ctaProjects">Voir mes projets</a>
-      <a class="btn btn-ghost" href="cv.pdf" target="_blank" rel="noopener" data-i18n="ctaCv">Télécharger mon CV</a>
     </div>
   </div>
   <div class="card chart">
@@ -236,10 +248,18 @@ footer{padding-top:24px;padding-bottom:24px;border-top:1px solid var(--line);fon
   <div class="tl" id="path"><div class="tl-fill" id="tlFill"></div></div>
 </section>
 
+<section id="implication" class="wrap stack">
+  <div class="sec-head">
+    <p class="kicker mono">06 / <span data-i18n="leadKicker">implication</span></p>
+    <h2 class="display" data-i18n="leadTitle">Implication et leadership</h2>
+  </div>
+  <div class="lead-list" id="lead"></div>
+</section>
+
 <section id="contact" class="wrap">
   <div class="contact">
     <div>
-      <p class="kicker mono">06 / contact</p>
+      <p class="kicker mono">07 / contact</p>
       <h2 class="display" data-i18n="contactTitle">Un projet, un poste, une question&nbsp;?</h2>
       <p data-i18n="contactSub">Écris-moi, je réponds rapidement.</p>
     </div>
@@ -271,14 +291,14 @@ footer{padding-top:24px;padding-bottom:24px;border-top:1px solid var(--line);fon
 <script>
 const T = {
   fr: {
-    navLabel: 'Navigation principale', navAbout: 'À propos', navProjects: 'Projets', navSkills: 'Compétences', navServices: 'Services', navPath: 'Parcours', navContact: 'Me contacter',
+    navLabel: 'Navigation principale', navAbout: 'À propos', navProjects: 'Projets', navSkills: 'Compétences', navServices: 'Services', navPath: 'Parcours', navLead: 'Implication', navContact: 'Me contacter',
     openBadge: 'Ouvert aux postes et aux mandats ponctuels',
     photo: '[TA PHOTO]',
     kicker: '// statistique · science des données · Québec',
     tagline: "Je transforme des données d'enquête et des séries financières en analyses claires et en outils automatisés.",
     ctaProjects: 'Voir mes projets', ctaCv: 'Télécharger mon CV',
     aboutKicker: 'à propos', aboutTitle: 'Qui je suis',
-    about1: "Diplômé en statistique et science des données de l'Université Laval, j'ai été conseiller en recherche et enquêtes à la CNESST et assistant de recherche en économétrie financière. J'ai aussi été auxiliaire d'enseignement en probabilités et statistique, et représentant étudiant à l'Association des statisticiennes et statisticiens du Québec.",
+    about1: "Diplômé en statistique et science des données de l'Université Laval, j'ai été conseiller en recherche et enquêtes à la CNESST et assistant de recherche en économétrie financière. J'ai aussi été auxiliaire d'enseignement en probabilités et statistique, et je siège au conseil d'administration de l'Association des statisticiennes et statisticiens du Québec.",
     facts: [ ['Basé à', 'Québec'], ['Langues', 'Français · Anglais'], ['Formation', 'B.Sc. statistique et science des données'] ],
     projKicker: 'projets', projTitle: 'Projets choisis', more: 'Voir le projet →',
     projects: [
@@ -306,23 +326,29 @@ const T = {
     path: [
       { k: 'job', when: 'Mai – août 2026', role: 'Assistant de recherche, analyse de données financières', org: 'Université Laval', pts: ['Projet de recherche sur la prédictibilité internationale des rendements boursiers', 'Traitement, validation et analyse de bases de données financières longitudinales couvrant 11 pays industrialisés', 'Modèles économétriques hors échantillon, régressions Newey-West et tests de causalité de Granger'] },
       { k: 'job', when: 'Mai 2025 – août 2026', role: 'Conseiller en recherche, enquête et sondage client', org: 'CNESST', pts: ["Préparation, nettoyage, codage et validation de données d'enquêtes et de sondages", "Conception, programmation et validation de questionnaires d'enquête", 'Analyses statistiques en SAS et Excel, tableaux et indicateurs pour soutenir la prise de décision'] },
-      { k: 'role', when: '2025 – 2026', role: 'Représentant étudiant', org: 'Association des statisticiennes et statisticiens du Québec (ASSQ)', pts: [] },
       { k: 'proj', when: '2024 – 2025', role: "Projet de fin d'études : transitions de soins pour personnes âgées", org: 'Laboratoire vivant CONSTELLATIONS, Université Laval', pts: ['Analyse longitudinale de 103 dyades usager–proche aidant', 'Fardeau du proche aidant, qualité de vie, visites à l\'urgence (régression de Poisson), relation avec l\'équipe de soins', 'Outil : R'] },
       { k: 'job', when: 'Janv. 2024 – mai 2026', role: "Auxiliaire d'enseignement", org: 'Université Laval', pts: ["Correction et évaluation d'examens en probabilités, statistique et mathématiques", "Soutien aux étudiants dans l'application des concepts quantitatifs"] },
-      { k: 'edu', when: '2023 – 2026', role: 'Baccalauréat en statistique et science des données', org: 'Université Laval', pts: ["Bourse d'excellence, étudiant de l'international (2024)"] },
+      { k: 'edu', when: '2023 – 2026', role: 'Baccalauréat en statistique et science des données', org: 'Université Laval', pts: ["Cours clés : apprentissage automatique, programmation et mathématiques pour la science des données, régression, échantillonnage, bases de données avancées, analyse des données", "Bourse d'excellence pour étudiants internationaux (2024)"] },
       { k: 'edu', when: '2020 – 2023', role: 'Classe préparatoire aux grandes écoles (maths-physique)', org: 'Institut de Mathématiques et de Sciences Physiques (IMSP), Bénin', pts: [] }
     ],
+    leadKicker: 'implication', leadTitle: 'Implication et leadership',
+    lead: [
+      { org: 'Association des statisticiennes et statisticiens du Québec (ASSQ)', title: "Conseil d'administration", roles: [['Directeur des communications', '2026 – auj.', true], ['Représentant étudiant', '2025 – 2026', false]], d: "Membre du conseil d'administration de l'association professionnelle des statisticiens du Québec, d'abord comme représentant des étudiants, puis comme responsable des communications." },
+      { org: 'Département de mathématiques et de statistique, Université Laval', title: 'Comité de programme du baccalauréat en statistique', roles: [['Représentant étudiant', '2023 – 2025', false]], d: 'Membre du comité qui a modernisé le programme, transformé en baccalauréat en statistique et science des données.' }
+    ],
+    awKicker: 'distinctions', awTitle: 'Distinctions',
+    awards: [ ['2024', "Bourse d'excellence pour étudiants internationaux", 'Université Laval'] ],
     contactTitle: 'Un projet, un poste, une question\u00a0?', contactSub: 'Écris-moi, je réponds rapidement.'
   },
   en: {
-    navLabel: 'Main navigation', navAbout: 'About', navProjects: 'Projects', navSkills: 'Skills', navServices: 'Services', navPath: 'Experience', navContact: 'Contact me',
+    navLabel: 'Main navigation', navAbout: 'About', navProjects: 'Projects', navSkills: 'Skills', navServices: 'Services', navPath: 'Experience', navLead: 'Leadership', navContact: 'Contact me',
     openBadge: 'Open to roles and freelance projects',
     photo: '[YOUR PHOTO]',
     kicker: '// statistics · data science · Quebec City',
     tagline: 'I turn survey data and financial time series into clear analyses and automated tools.',
     ctaProjects: 'See my projects', ctaCv: 'Download my resume',
     aboutKicker: 'about', aboutTitle: 'Who I am',
-    about1: "I hold a degree in statistics and data science from Université Laval. I worked as a research and survey advisor at the CNESST, Quebec's workplace health and safety board, and as a research assistant in financial econometrics. I was also a teaching assistant in probability and statistics, and a student representative for the Quebec association of statisticians (ASSQ).",
+    about1: "I hold a degree in statistics and data science from Université Laval. I worked as a research and survey advisor at the CNESST, Quebec's workplace health and safety board, and as a research assistant in financial econometrics. I was also a teaching assistant in probability and statistics, and I sit on the board of directors of the Quebec association of statisticians (ASSQ).",
     facts: [ ['Based in', 'Quebec City'], ['Languages', 'French · English'], ['Education', 'B.Sc. Statistics and Data Science'] ],
     projKicker: 'projects', projTitle: 'Selected projects', more: 'View project →',
     projects: [
@@ -350,12 +376,18 @@ const T = {
     path: [
       { k: 'job', when: 'May – Aug 2026', role: 'Research assistant, financial data analysis', org: 'Université Laval', pts: ['Research project on the international predictability of stock returns', 'Processed, validated and analyzed longitudinal financial databases covering 11 industrialized countries', 'Out-of-sample econometric models, Newey-West regressions and Granger causality tests'] },
       { k: 'job', when: 'May 2025 – Aug 2026', role: 'Research, survey and client polling advisor', org: 'CNESST', pts: ['Prepared, cleaned, coded and validated survey and poll data', 'Designed, programmed and validated survey questionnaires', 'Statistical analyses in SAS and Excel, tables and indicators to support decision-making'] },
-      { k: 'role', when: '2025 – 2026', role: 'Student representative', org: 'Quebec association of statisticians (ASSQ)', pts: [] },
       { k: 'proj', when: '2024 – 2025', role: 'Capstone: care transitions for older adults', org: 'CONSTELLATIONS living lab, Université Laval', pts: ['Longitudinal analysis of 103 patient–caregiver dyads', 'Caregiver burden, quality of life, emergency visits (Poisson regression), relationship with the care team', 'Tool: R'] },
       { k: 'job', when: 'Jan 2024 – May 2026', role: 'Teaching assistant', org: 'Université Laval', pts: ['Graded exams in probability, statistics and mathematics', 'Helped students apply quantitative concepts'] },
-      { k: 'edu', when: '2023 – 2026', role: 'B.Sc. in Statistics and Data Science', org: 'Université Laval', pts: ['Excellence scholarship for international students (2024)'] },
+      { k: 'edu', when: '2023 – 2026', role: 'B.Sc. in Statistics and Data Science', org: 'Université Laval', pts: ['Key courses: machine learning, programming and mathematics for data science, regression, sampling, advanced databases, data analysis', 'Excellence scholarship for international students (2024)'] },
       { k: 'edu', when: '2020 – 2023', role: 'Preparatory classes for the grandes écoles (math-physics)', org: 'Institut de Mathématiques et de Sciences Physiques (IMSP), Benin', pts: [] }
     ],
+    leadKicker: 'leadership', leadTitle: 'Leadership and involvement',
+    lead: [
+      { org: 'Quebec association of statisticians (ASSQ)', title: 'Board of directors', roles: [['Director of communications', '2026 – present', true], ['Student representative', '2025 – 2026', false]], d: "Board member of Quebec's professional association of statisticians, first as the students' representative, now leading communications." },
+      { org: 'Department of Mathematics and Statistics, Université Laval', title: 'Statistics program committee', roles: [['Student representative', '2023 – 2025', false]], d: 'Member of the committee that modernized the program, now the B.Sc. in Statistics and Data Science.' }
+    ],
+    awKicker: 'awards', awTitle: 'Awards',
+    awards: [ ['2024', 'Excellence scholarship for international students', 'Université Laval'] ],
     contactTitle: 'A project, a role, a question?', contactSub: 'Drop me a line, I reply quickly.'
   }
 };
@@ -416,8 +448,16 @@ function render(lang) {
   fType.replaceChildren(...t.fTypes.map(x => el('option', null, x)));
   if (keep >= 0) fType.selectedIndex = keep;
 
+  document.getElementById('lead').replaceChildren(...t.lead.map(x => {
+    const c = el('div', 'card lead');
+    const ul = el('ul', 'roles');
+    x.roles.forEach(([r, w, now]) => { const li = el('li', now ? 'now' : null); li.append(el('b', null, r), el('span', 'mono', w)); ul.append(li); });
+    c.append(el('p', 'org mono', x.org), el('h3', 'display', x.title), ul, el('p', 'd', x.d));
+    return c;
+  }));
+
   const filters = document.getElementById('filters');
-  filters.replaceChildren(...['all', 'job', 'proj', 'role', 'edu'].map(k => {
+  filters.replaceChildren(...['all', 'job', 'proj', 'edu'].map(k => {
     const b = el('button', null, k === 'all' ? t.all : t.kinds[k]);
     b.type = 'button';
     b.setAttribute('aria-pressed', String(k === kindFilter));
